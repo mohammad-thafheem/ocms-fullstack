@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCMS | My Learning Space</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --dark: #0f172a;
+            --glass: rgba(255, 255, 255, 0.9);
+            --bg: #f8fafc;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            color: var(--dark);
+        }
+
+        
+        nav {
+            width: 280px;
+            background: var(--dark);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 0;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 24px;
+            padding: 0 30px 40px;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            padding: 16px 30px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        nav a:hover, nav a.active {
+            color: white;
+            background: rgba(255,255,255,0.05);
+            border-right: 4px solid var(--primary);
+        }
+
+        
+        main {
+            flex-grow: 1;
+            padding: 40px 60px;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--glass);
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .welcome-section h1 {
+            font-size: 32px;
+            margin: 0;
+            font-weight: 800;
+        }
+
+       
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            padding: 25px;
+            border-radius: 24px;
+            border: 1px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-card span { font-size: 14px; color: #64748b; font-weight: 600; }
+        .stat-card h2 { font-size: 28px; margin: 10px 0 0; font-weight: 800; color: var(--primary); }
+
+        
+        .section-title { font-size: 20px; font-weight: 800; margin-bottom: 20px; }
+        
+        #course-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .course-card:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .course-info { padding: 20px; }
+        .course-info h3 { margin: 0 0 10px; font-size: 18px; }
+        .badge {
+            background: #eef2ff;
+            color: #4f46e5;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            margin-bottom: 30px;
+            background: #fecaca;
+            color: #dc2626;
+            margin-left: 30px;
+            margin-right: 30px;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover { background: #fee2e2; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">OCMS.</div>
+        <a href="#" class="active" onclick="loadDashboard()">🏠 Overview</a>
+        <a href="#" onclick="showBrowse()">🔍 Browse Courses</a>
+        <a href="#" onclick="showMyLearning()">📖 My Learning</a>
+        <a href="add-course.html" id="instructor-link" style="display:none;">➕ Create Course</a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+
+    <main>
+        <div class="header">
+            <div class="welcome-section">
+                <h1 id="welcome-text">Hello, Learner!</h1>
+                <p style="color: #64748b; margin-top: 5px;">Ready to master a new skill today?</p>
+            </div>
+            <div class="user-profile">
+                <span id="user-role-badge" class="badge">Student</span>
+                <span id="username-display" style="font-weight: 600;">Loading...</span>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <span>Enrolled Courses</span>
+                <h2 id="enroll-count">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Available Courses</span>
+                <h2 id="avail-count">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Completed Lessons</span>
+                <h2>--</h2>
+            </div>
+        </div>
+
+        <div class="section-title">Explore Featured Courses</div>
+        <div id="course-container">
+            </div>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
